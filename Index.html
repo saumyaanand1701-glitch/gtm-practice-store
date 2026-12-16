@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom & Co. — GTM Practice Store</title>
+<!-- Add your GTM <script> snippet immediately after this comment, replacing the container ID. -->
+<script>window.dataLayer = window.dataLayer || [];</script>
+<style>
+body{margin:0;background:#fbf7f1;color:#292522;font:16px Arial,sans-serif}header,main,footer{max-width:900px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;background:white}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:48px}main{padding-top:40px}.hero,.product,.panel{background:white;border:1px solid #eadfd5;border-radius:16px;padding:25px;margin:20px 0}.hero{background:#f0dfd1}.product{display:flex;gap:24px;align-items:center}.flower{font-size:70px;background:#f5e9df;padding:25px;border-radius:12px}button{border:0;border-radius:22px;background:#a65d45;color:white;padding:12px 18px;margin:5px;cursor:pointer}button.alt{background:#eee5dc;color:#292522}input{padding:12px;border:1px solid #ddd;border-radius:20px}p{color:#6b625d;line-height:1.5}#status{color:#28734a;min-height:22px}@media(max-width:600px){.product{display:block}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<!-- Add the GTM <noscript> iframe immediately after this comment, replacing the container ID. -->
+<header><strong style="font:26px Georgia">bloom & co.</strong><span>Demo store · Cart: <b id="cart">0</b></span></header>
+<main>
+<section class="hero"><p>SMALL DETAILS, LOVELY DAYS</p><h1>Thoughtful things for everyday living.</h1><p>A fictional shop for practising Google Tag Manager and GA4. No real orders or payments.</p><button onclick="send('select_promotion',{promotion_name:'Welcome banner'})">Explore collection</button></section>
+<section class="product" id="product">
+<div class="flower">🌷</div><div><p>BESTSELLER</p><h2>Everyday Ceramic Vase</h2><p>A simple ceramic vase for fresh flowers and quiet corners.</p><strong>£24.00</strong><br>
+<button class="alt" onclick="viewItem()">View product</button><button onclick="addCart()">Add to cart</button></div>
+</section>
+<section class="panel"><h2>Checkout practice</h2><p>Simulate checkout and purchase events. No payment is taken.</p><button class="alt" onclick="checkout()">Begin checkout</button><button onclick="purchase()">Complete demo purchase</button></section>
+<section class="panel"><h2>Stay in the loop</h2><p>Practise tracking a lead-generation form.</p><form id="signup"><input type="email" placeholder="you@example.com" required><button>Sign me up</button></form><div id="status"></div></section>
+</main><footer><p>Bloom & Co. · Fictional training website</p></footer>
+<script>
+const item={item_id:"VASE-001",item_name:"Everyday Ceramic Vase",item_category:"Home Decor",price:24,quantity:1};
+function send(event,params={}){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event,...params});document.getElementById("status").textContent="Demo event sent: "+event;console.log("dataLayer:",event,params);}
+function viewItem(){send("view_item",{ecommerce:{currency:"GBP",value:24,items:[item]}});}
+function addCart(){document.getElementById("cart").textContent=Number(document.getElementById("cart").textContent)+1;send("add_to_cart",{ecommerce:{currency:"GBP",value:24,items:[item]}});}
+function checkout(){send("begin_checkout",{ecommerce:{currency:"GBP",value:24,items:[item]}});}
+function purchase(){const id="DEMO-"+Date.now();send("purchase",{ecommerce:{transaction_id:id,currency:"GBP",value:24,tax:0,shipping:0,items:[item]}});}
+document.getElementById("signup").addEventListener("submit",e=>{e.preventDefault();send("generate_lead",{form_name:"newsletter_signup",method:"email"});e.target.reset();});
+document.getElementById("product").addEventListener("click",e=>{if(!e.target.closest("button"))send("product_card_click",{product_id:item.item_id});});
+</script>
+</body></html>
